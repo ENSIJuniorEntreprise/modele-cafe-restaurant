@@ -1,0 +1,272 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* --- FONTS --- */
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Plus Jakarta Sans', sans-serif;
+
+    /* --- PALETTE DE COULEURS PREMIUM --- */
+    /* Primary: Brun Café #2B1E16 */
+    --primary: 22 18% 14%;
+    --primary-foreground: 35 45% 92%;
+
+    /* Secondary: Crème #F5EBDD */
+    --secondary: 35 45% 92%;
+    --secondary-foreground: 22 18% 14%;
+
+    /* Accent: Terracotta #C07748 */
+    --accent: 24 48% 52%;
+    --accent-foreground: 22 18% 14%;
+
+    --background: 35 45% 92%; /* Cream base */
+    --foreground: 22 18% 14%; /* Espresso text */
+
+    --card: 0 0% 100%;
+    --card-foreground: 22 18% 14%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 22 18% 14%;
+
+    --muted: 35 30% 85%;
+    --muted-foreground: 22 10% 40%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 35 45% 92%;
+
+    --border: 22 18% 14%; /* Darker border for contrast */
+    --input: 22 18% 14%;
+    --ring: 24 48% 52%; /* Terracotta ring */
+
+    --radius: 0.5rem; /* Slightly sharper for premium feel */
+  }
+
+  /* --- SMOOTH SCROLLING --- */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* --- SELECTION DE TEXTE (Détail Premium) --- */
+  ::selection {
+    background-color: hsl(24 48% 52% / 0.3);
+    /* Terracotta transparent */
+    color: hsl(22 18% 14%);
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* --- BLURRED BACKGROUND IMAGE OVERLAY --- */
+  /*
+    Usage:
+    - Add a background image to the public folder, e.g. frontend/public/bg.jpg
+    - Set the CSS variable below to point to it: --bg-image: url('/bg.jpg');
+    The overlay is fixed, blurred, and sits behind app content.
+  */
+  :root {
+    --bg-image: url('/cafe-interior.svg'); /* default background image (SVG present) */
+    --bg-blur: 12px;
+    --bg-scale: 1.03;
+  }
+
+  /* place the blurred image in front of the page background but behind app content */
+  #global-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background-image: var(--bg-image, linear-gradient(135deg, #F5EBDD 0%, #F0E6D9 50%));
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    /* visual matching with Hero: blurred, slightly desaturated, darker and scaled */
+    filter: blur(var(--bg-blur)) saturate(110%) brightness(var(--bg-brightness,0.8));
+    opacity: var(--bg-opacity,0.6);
+    transform: scale(var(--bg-scale));
+    transition: opacity 300ms ease, transform 400ms ease;
+    pointer-events: none;
+  }
+
+  /* Bottom espresso gradient (like Hero) */
+  #global-bg::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 15rem; /* similar to h-60 */
+    background: linear-gradient(to top, #2B1E16, transparent);
+    pointer-events: none;
+  }
+
+  /* Multiply overlay to tint image */
+  #global-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(43,30,22,0.3); /* #2B1E16/30 */
+    mix-blend-mode: multiply;
+    pointer-events: none;
+  }
+
+  /* ensure app content renders above the blurred background */
+  #root {
+    position: relative;
+    z-index: 1;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: 'Playfair Display', serif;
+    @apply tracking-tight;
+  }
+}
+
+@layer components {
+
+  /* --- CUSTOM SCROLLBAR --- */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(40 30% 96%);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(35 35% 80%);
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(22 58% 49%);
+  }
+
+  /* --- BUTTONS --- */
+  .btn-primary {
+    @apply bg-[#2B1E16] text-[#F5EBDD] px-8 py-4 rounded-full font-medium transition-all duration-500 hover:bg-[#C07748] hover:text-[#2B1E16] hover:shadow-lg hover:shadow-[#C07748]/20 active:scale-95 flex items-center justify-center gap-2 border border-transparent;
+  }
+
+  .btn-outline {
+    @apply border border-[#2B1E16] text-[#2B1E16] bg-transparent px-8 py-4 rounded-full font-medium transition-all duration-500 hover:bg-[#2B1E16] hover:text-[#F5EBDD] hover:border-[#2B1E16] active:scale-95;
+  }
+
+  .btn-gold {
+     @apply bg-[#C07748] text-[#2B1E16] px-8 py-4 rounded-full font-medium transition-all duration-500 hover:bg-[#2B1E16] hover:text-[#C07748] shadow-lg shadow-[#C07748]/20 active:scale-95;
+  }
+
+  /* --- GLASSMORPHISM PREMIUM --- */
+  .glass {
+    @apply bg-white/10 backdrop-blur-md border border-white/20 shadow-xl;
+  }
+
+  .glass-dark {
+    @apply bg-[#2B1E16]/80 backdrop-blur-md border border-[#F5EBDD]/10 text-[#F5EBDD] shadow-2xl;
+  }
+  
+  .glass-panel {
+    @apply bg-[#F5EBDD]/60 backdrop-blur-lg border border-white/40 shadow-sm;
+  }
+
+  /* --- UTILITIES D'ANIMATION --- */
+  .text-gradient {
+    @apply bg-gradient-to-r from-[#2B1E16] via-[#C07748] to-[#2B1E16] bg-clip-text text-transparent bg-200% animate-gradient;
+  }
+
+  .text-gold-gradient {
+    @apply bg-gradient-to-r from-[#C07748] via-[#D68C60] to-[#C07748] bg-clip-text text-transparent;
+  }
+
+  .container-narrow {
+    @apply max-w-7xl mx-auto;
+  }
+
+  /* Content panel to ensure readable text over the global background image */
+  .content-panel {
+    background: rgba(245,235,221,0.92);
+    color: rgb(43,30,22);
+    padding: 2rem 0.5rem;
+    border-radius: 0.75rem;
+    backdrop-filter: blur(6px);
+  }
+
+  .content-panel :where(h1,h2,h3,h4,h5,h6,p,span,a,label,input,textarea,button) {
+    color: inherit;
+  }
+
+  /* --- ADMIN THEME --- */
+  .admin-card {
+    @apply bg-[#2B1E16] border border-[#3E2D23] rounded-xl p-6 shadow-sm text-[#F5EBDD];
+  }
+  
+  .input-premium {
+     @apply w-full px-4 py-2 bg-[#251A14] border border-[#3E2D23] rounded-lg text-[#F5EBDD] placeholder:text-[#F5EBDD]/30 focus:outline-none focus:border-[#C07748] transition-colors;
+  }
+
+  /* Floating CTA position */
+  .floating-cta {
+    position: fixed;
+    right: 28px;
+    bottom: 28px;
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  @media (max-width: 640px) {
+    .floating-cta {
+      right: 14px;
+      bottom: 14px;
+    }
+  }
+
+  /* --- SECTIONS --- */
+  .section-padding {
+    @apply py-20 md:py-32;
+  }
+}
+
+@layer utilities {
+  .bg-300\% {
+    background-size: 300% 300%;
+  }
+
+  .animation-delay-200 {
+    animation-delay: 200ms;
+  }
+
+  .animation-delay-400 {
+    animation-delay: 400ms;
+  }
+}
+
+/* Animation de dégradé qui bouge */
+@keyframes gradient {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-gradient {
+  animation: gradient 8s ease infinite;
+}
+
